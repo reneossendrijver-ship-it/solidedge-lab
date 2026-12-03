@@ -1,0 +1,45 @@
+name: Night 2 - data download
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["bot/fetch_data.py", ".github/workflows/fetch-data.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache raw Binance zips
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: binance-raw-${{ github.run_id }}
+          restore-keys: binance-raw-
+      - run: pip install pandas pyarrow requests
+      - name: Download + integrity checks
+        run: python bot/fetch_data.py --years 4 --top 30 --workers 16 --no-pack
+      - name: Publish clean data to branch 'data'
+        run: |
+          mkdir /tmp/out
+          cp -r data/clean data/universe.csv data/integrity_log.md data/sources.md /tmp/out/
+          cd /tmp/out
+          git init -q -b data
+          git config user.name "solidedge-bot"
+          git config user.email "solidedge-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Data refresh $(date -u +%Y-%m-%dT%H:%MZ) (run ${{ github.run_id }})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+          du -sh /tmp/out/clean

@@ -1,0 +1,4 @@
+data/raw/
+data/clean/
+upload_pack_*.zip
+__pycache__/
