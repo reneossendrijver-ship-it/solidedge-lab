@@ -31,6 +31,7 @@ CLEAN = os.path.join(ROOT, "data", "clean")
 KCOLS = ["open_time", "open", "high", "low", "close", "volume", "close_time",
          "quote_volume", "trades", "taker_buy_volume", "taker_buy_quote_volume", "ignore"]
 SESSION = requests.Session()
+MANUAL_EXCLUDE = ["PAXGUSDT"]  # goud-token: volgt goud, geen crypto-gedrag
 LOG = []
 
 
@@ -192,6 +193,21 @@ def main():
         frames[s] = df
         vol[s] = df.groupby(df.open_time.dt.strftime("%Y-%m"))["quote_volume"].sum()
 
+    # TradFi-perps (aandelen, ETF's, grondstoffen) uitsluiten: die handelen nauwelijks in het weekend.
+    # Regel: gemiddeld weekendvolume < 25% van doordeweeks volume (alleen bars met volume). Plus vaste lijst.
+    tradfi = set(MANUAL_EXCLUDE)
+    for s, df in frames.items():
+        act = df[df.quote_volume > 0]
+        if len(act) < 500:
+            continue
+        wk = act.open_time.dt.weekday >= 5
+        if wk.sum() and (~wk).sum() and act.quote_volume[wk].mean() < 0.25 * act.quote_volume[~wk].mean():
+            tradfi.add(s)
+    with open(os.path.join(ROOT, "data", "excluded_tradfi.txt"), "w") as f:
+        f.write("\n".join(sorted(tradfi)) + "\n")
+    print(f"{len(tradfi)} TradFi/niet-crypto perps uitgesloten")
+    for s in tradfi:
+        vol.pop(s, None)
     vt = pd.DataFrame(vol).fillna(0)
     uni = []
     for m, row in vt.iterrows():
@@ -235,7 +251,7 @@ def main():
         return
     # Upload-pakket in delen van max 25 MB
     files = [os.path.join(CLEAN, f) for f in sorted(os.listdir(CLEAN))] + \
-            [os.path.join(ROOT, "data", x) for x in ("universe.csv", "integrity_log.md", "sources.md")]
+            [os.path.join(ROOT, "data", x) for x in ("universe.csv", "integrity_log.md", "sources.md", "excluded_tradfi.txt")]
     part, size, z = 1, 0, None
     for p in files:
         fs = os.path.getsize(p)

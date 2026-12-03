@@ -34,7 +34,7 @@ jobs:
       - name: Publish clean data to branch 'data'
         run: |
           mkdir /tmp/out
-          cp -r data/clean data/universe.csv data/integrity_log.md data/sources.md /tmp/out/
+          cp -r data/clean data/universe.csv data/integrity_log.md data/sources.md data/excluded_tradfi.txt /tmp/out/
           cd /tmp/out
           git init -q -b data
           git config user.name "solidedge-bot"
