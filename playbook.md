@@ -29,10 +29,15 @@ We doen paper trading op BTC, ETH en de top-30 Binance USDT-perps. We riskeren m
 - Max 50 varianten/dag getest · max 2.000 regels/nacht in search_log.csv.
 - Event days (CPI 8:30 ET, FOMC 14:00 ET): geen entries 30 min voor tot 30 min na.
 
+## Data rules (aanvulling)
+- Bars met nul volume tellen niet als signaal of fill (42 symbolen hebben er >100, vooral rond delisting).
+- ANTUSDT (21.674 u gat) en BNXUSDT (518 u gat) alleen testen op periodes zonder gat.
+
 ## Infra
-- Data-download draait aan Rene's kant (lokaal Python of Cloudflare Worker); Claude's werkomgeving bereikt geen exchange-API's.
+- Repo: github.com/reneossendrijver-ship-it/solidedge-lab (openbaar). Data-download via GitHub Actions (.github/workflows/fetch-data.yml) → branch `data`. Claude's werkomgeving bereikt geen exchange-API's, wel GitHub.
 
 ## Status
 - [x] Night 1: mandaat, limieten, mappen
-- [ ] Night 2: 4 jaar data + integriteitschecks + calendar.md — script bot/fetch_data.py klaar, wacht op run bij Rene
+- [x] Night 2: data 2022-12..2026-11 (279 symbolen ooit in maandelijkse top-30, 930 gescand incl. delisted), branch `data`; calendar.md
+- [ ] Open beslissing: TradFi-perps (XAU, NVDA, SOXL, ...) in de top-30 — uitsluiten of meenemen?
 - [ ] Night 3–7
