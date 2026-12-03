@@ -31,7 +31,7 @@ CLEAN = os.path.join(ROOT, "data", "clean")
 KCOLS = ["open_time", "open", "high", "low", "close", "volume", "close_time",
          "quote_volume", "trades", "taker_buy_volume", "taker_buy_quote_volume", "ignore"]
 SESSION = requests.Session()
-MANUAL_EXCLUDE = ["PAXGUSDT"]  # goud-token: volgt goud, geen crypto-gedrag
+MANUAL_EXCLUDE = ["PAXGUSDT", "SPYUSDT"]  # goud-token en S&P500-ETF: geen crypto-gedrag
 LOG = []
 
 
