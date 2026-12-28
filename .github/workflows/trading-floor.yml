@@ -1,0 +1,52 @@
+name: Trading Floor watch (PAPER)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # GitHub may start these late
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: trading-floor
+  cancel-in-progress: false
+
+env:
+  TF_STATE: ${{ github.workspace }}/floor
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the shared thread
+        run: |
+          git config --global user.name "trading-floor"
+          git config --global user.email "trading-floor@users.noreply.github.com"
+          URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code "$URL" floor-state >/dev/null; then git clone -q -b floor-state "$URL" floor
+          else git init -q -b floor-state floor && git -C floor remote add origin "$URL"; fi
+          echo ".lock" > floor/.gitignore
+      - name: Watch open positions
+        run: python -m trading_floor.desk watch --wake-file "$RUNNER_TEMP/wake"
+      - name: Wake the human (invalidation hits only)
+        id: wake
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -s "$RUNNER_TEMP/wake" ]; then
+            gh issue create --repo "${{ github.repository }}" --assignee "${{ github.repository_owner }}" \
+              --title "WAKE: invalidation hit [PAPER]" --body-file "$RUNNER_TEMP/wake"
+          fi
+      - name: Weekly report, and a market scan every 4 hours
+        run: |
+          python -m trading_floor.desk report --if-due
+          H=$(date -u +%-H); M=$(date -u +%-M)
+          if [ $((H % 4)) -eq 0 ] && [ "$M" -lt 15 ]; then python -m trading_floor.desk scan || echo "scan skipped"; fi
+      - name: Save the thread          # skipped if the watch or the wake-up failed, so the next run repeats both
+        if: always() && steps.wake.outcome == 'success'
+        run: |
+          cd floor && git add -A && { git diff --cached --quiet || { git commit -q -m "floor" && git push -q origin floor-state; }; }

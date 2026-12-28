@@ -1,0 +1,14 @@
+{
+  "owner": "risk-manager",
+  "mode": "PAPER",
+  "paper_equity_eur": 10000,
+  "max_risk_per_trade": 0.03,
+  "max_total_exposure": 0.10,
+  "daily_loss_limit": 0.05,
+  "kill_switch_from_peak": 0.15,
+  "max_price_age_min": 15,
+  "max_test_data_age_days": 7,
+  "ticket_valid_hours": 4,
+  "max_entry_drift": 0.01,
+  "event_block_min": 30
+}

@@ -2,6 +2,8 @@ name: Night 2 - data download
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 4 * *"   # monthly files are out in the first days of the month
   push:
     branches: [main]
     paths: ["bot/fetch_data.py", ".github/workflows/fetch-data.yml"]

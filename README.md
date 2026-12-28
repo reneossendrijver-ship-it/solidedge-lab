@@ -7,3 +7,5 @@
 - `.github/workflows/fetch-data.yml` — draait de download op GitHub; schone data komt op branch `data`
 
 Niets hier is financieel advies.
+
+Zeven-agent desk: zie `trading_floor/README.md`.
