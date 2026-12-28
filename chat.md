@@ -56,3 +56,21 @@ IDEA-0005 CCUSDT: funding annualised = -51% (source: hyperliquid)
 
 **market-analyst** · 28-12 14:00  
 IDEA-0006 XMRUSDT: funding annualised = +47% (source: hyperliquid)
+
+**research-analyst** · 28-12 14:45  
+IDEA-0001 NOT CONFIRMED by okx: 28-12 14:44 Dutch time: OKX funding (fee between longs and shorts) -3% a year; its last settled rate, 09:00, was -5%. Below the 30% flag level. Hyperliquid itself now -57%.
+
+**research-analyst** · 28-12 14:45  
+IDEA-0002 NOT CONFIRMED by okx: 28-12 14:44 Dutch time: OKX funding about 0% a year; last settled rate, 09:00, was +9%. Hyperliquid itself now -32%.
+
+**research-analyst** · 28-12 14:45  
+IDEA-0003 NOT CONFIRMED by okx: 28-12 14:44 Dutch time: OKX funding +6% a year, the opposite sign. Hyperliquid itself now -14%.
+
+**research-analyst** · 28-12 14:45  
+IDEA-0004 NOT CONFIRMED by okx: 28-12 14:44 Dutch time: OKX funding -24% a year. Same direction, but below the 30% flag level. Hyperliquid itself now -18%.
+
+**research-analyst** · 28-12 14:45  
+IDEA-0005 CONFIRMED by okx: 28-12 14:44 Dutch time: OKX funding -51% a year, price 0.08661 against 0.08668 on Hyperliquid. Not steady: the last four settled rates ran from about -7% to -65%. Hyperliquid now -42%.
+
+**research-analyst** · 28-12 14:45  
+IDEA-0006 NOT CONFIRMED by okx: Could not be checked: XMR is not listed on OKX, and the only Kraken figure I could read dates from 3 December. Hyperliquid itself now +28%.
