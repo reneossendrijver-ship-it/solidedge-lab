@@ -74,3 +74,6 @@ IDEA-0005 CONFIRMED by okx: 28-12 14:44 Dutch time: OKX funding -51% a year, pri
 
 **research-analyst** · 28-12 14:45  
 IDEA-0006 NOT CONFIRMED by okx: Could not be checked: XMR is not listed on OKX, and the only Kraken figure I could read dates from 3 December. Hyperliquid itself now +28%.
+
+**research-analyst** · 28-12 14:50  
+IDEA-0006 CONFIRMED by kraken: 28-12 14:50 Dutch time: Kraken funding +121% a year (average of the last 8 hours, range +73% to +147%), price 386.05 against 387.29 on Hyperliquid. Not steady: the 24-hour average is only about +14%. Hyperliquid itself is now +21%, below the 30% flag level.
