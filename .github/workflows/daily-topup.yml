@@ -3,7 +3,7 @@ name: Trading Floor daily data
 on:
   workflow_dispatch:
   schedule:
-    - cron: "41 4 * * *"
+    - cron: "43 4 * * *"
 
 permissions:
   contents: write
