@@ -45,7 +45,7 @@ jobs:
         run: |
           python -m trading_floor.desk report --if-due
           H=$(date -u +%-H); M=$(date -u +%-M)
-          if [ $((H % 4)) -eq 0 ] && [ "$M" -lt 15 ]; then python -m trading_floor.desk scan || echo "scan skipped"; fi
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || { [ $((H % 4)) -eq 0 ] && [ "$M" -lt 15 ]; }; then python -m trading_floor.desk scan || echo "scan skipped"; fi
       - name: Save the thread          # skipped if the watch or the wake-up failed, so the next run repeats both
         if: always() && steps.wake.outcome == 'success'
         run: |
