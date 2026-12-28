@@ -193,6 +193,26 @@ def test_feed_parsing(monkeypatch):
     assert s["price"] == pytest.approx(.01) and s["funding_ann"] == pytest.approx(.1095)
 
 
+def test_second_source_falls_back_to_kraken(monkeypatch):
+    import datetime as dt
+    age = [0]
+    def http(url, body=None):
+        if "okx" in url: return {"code": "51001", "data": []}
+        assert "PF_XMRUSD" in url
+        if "tickers" in url: return {"ticker": {"last": 386.0, "suspended": False}}
+        t = dt.datetime.fromtimestamp(time.time() - age[0], dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return {"rates": [{"timestamp": t, "relativeFundingRate": x} for x in [9.0] + [0.0001] * 7 + [0.0003]]}
+    monkeypatch.setattr(F, "_http", http)
+    s = F.LiveFeed().second_source("XMRUSDT")
+    assert s["source"] == "kraken" and s["price"] == 386.0
+    assert s["funding_ann"] == pytest.approx(.000125 * 8760) and s["funding_ann_last_hour"] == pytest.approx(.0003 * 8760)
+    age[0] = 9000
+    with pytest.raises(F.FeedError, match="stale"): F.LiveFeed().second_source("XMRUSDT")
+    def down(url, body=None): raise F.FeedError("okx down")
+    monkeypatch.setattr(F, "_http", down)
+    with pytest.raises(F.FeedError, match="okx down"): F.LiveFeed().second_source("XMRUSDT")
+
+
 def test_scan(d):
     f = d.feed
     f.market = lambda: {"XYZ": {"funding_ann": .5, "open_interest_usd": 1e7}, "BTC": {"funding_ann": .1, "open_interest_usd": 1e9}}

@@ -1,5 +1,5 @@
-"""Public market data, no keys. Primary: Hyperliquid. Independent second source: OKX."""
-import json, time, urllib.request
+"""Public market data, no keys. Primary: Hyperliquid. Independent second source: OKX, or Kraken for coins OKX does not list."""
+import datetime, json, time, urllib.request
 
 
 class FeedError(RuntimeError):
@@ -77,7 +77,20 @@ class LiveFeed:
         inst = f"{b[4:] if scale == 1000 else b}-USDT-SWAP"
         t = _http(f"https://www.okx.com/api/v5/market/ticker?instId={inst}")["data"]
         f = _http(f"https://www.okx.com/api/v5/public/funding-rate?instId={inst}")["data"]
-        if not t or not f:
-            raise FeedError(f"{sym} is not listed on OKX")
+        if not t or not f:                                   # an OKX outage raises above; only "not listed" goes to Kraken
+            return self._kraken(b[4:] if scale == 1000 else b, scale)
         hrs = (int(f[0]["nextFundingTime"]) - int(f[0]["fundingTime"])) / 3.6e6
         return {"price": float(t[0]["last"]) * scale, "funding_ann": float(f[0]["fundingRate"]) * 8760 / hrs, "source": "okx"}
+
+    def _kraken(self, coin, scale=1):
+        """Kraken sets funding every hour and it jumps around, so the figure is the last 8 hours' average, comparable to OKX."""
+        url, inst = "https://futures.kraken.com/derivatives/api/v3", f"PF_{'XBT' if coin == 'BTC' else coin}USD"
+        t = _http(f"{url}/tickers/{inst}").get("ticker")
+        r = _http(f"{url}/historical-funding-rates?symbol={inst}").get("rates") or []
+        if not t or t.get("suspended") or len(r) < 8:
+            raise FeedError(f"{coin} is not trading on OKX or Kraken")
+        if time.time() - datetime.datetime.fromisoformat(r[-1]["timestamp"].replace("Z", "+00:00")).timestamp() > 7500:
+            raise FeedError(f"Kraken funding for {coin} is stale")
+        h = [x["relativeFundingRate"] * 8760 for x in r[-8:]]
+        return {"price": float(t["last"]) * scale, "funding_ann": sum(h) / 8, "funding_ann_last_hour": h[-1],
+                "funding_ann_8h_range": [min(h), max(h)], "source": "kraken"}
