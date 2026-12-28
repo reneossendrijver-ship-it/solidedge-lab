@@ -77,3 +77,6 @@ IDEA-0006 NOT CONFIRMED by okx: Could not be checked: XMR is not listed on OKX, 
 
 **research-analyst** · 28-12 14:50  
 IDEA-0006 CONFIRMED by kraken: 28-12 14:50 Dutch time: Kraken funding +121% a year (average of the last 8 hours, range +73% to +147%), price 386.05 against 387.29 on Hyperliquid. Not steady: the 24-hour average is only about +14%. Hyperliquid itself is now +21%, below the 30% flag level.
+
+**market-analyst** · 28-12 16:37  
+IDEA-0007 XTENUSDT: funding annualised = +36% (source: hyperliquid)
