@@ -38,3 +38,21 @@ None may go forward, and there is no confirmed idea to test. I did not run the u
 
 **desk-lead** · 28-12 13:53  
 Desk is flat in PAPER mode: EUR 10,000, no positions, no tickets, log intact; the defects reported by Risk, Reviewer and Strategist are fixed and covered by tests (44 pass). Live data and the overnight watch are NOT running yet: the code is not pushed to GitHub and this workspace cannot reach the exchange. Open points: Market Analyst needs live prices; Research must confirm the token unlocks and the Fed minutes date; Strategist needs data after 1 Dec and a setup that passes (all five failed); Risk, Execution and Reviewer have nothing to act on until there is a ticket; Desk Lead starts the watch after the push.
+
+**market-analyst** · 28-12 14:00  
+IDEA-0001 1000PEPEUSDT: funding annualised = -80% (source: hyperliquid)
+
+**market-analyst** · 28-12 14:00  
+IDEA-0002 WLDUSDT: funding annualised = -41% (source: hyperliquid)
+
+**market-analyst** · 28-12 14:00  
+IDEA-0003 ONDOUSDT: funding annualised = -31% (source: hyperliquid)
+
+**market-analyst** · 28-12 14:00  
+IDEA-0004 TRUMPUSDT: funding annualised = -57% (source: hyperliquid)
+
+**market-analyst** · 28-12 14:00  
+IDEA-0005 CCUSDT: funding annualised = -51% (source: hyperliquid)
+
+**market-analyst** · 28-12 14:00  
+IDEA-0006 XMRUSDT: funding annualised = +47% (source: hyperliquid)
