@@ -80,3 +80,15 @@ IDEA-0006 CONFIRMED by kraken: 28-12 14:50 Dutch time: Kraken funding +121% a ye
 
 **market-analyst** · 28-12 16:37  
 IDEA-0007 XTENUSDT: funding annualised = +36% (source: hyperliquid)
+
+**market-analyst** · 29-12 14:45  
+IDEA-0008 1000PEPEUSDT: funding annualised = -35% (source: hyperliquid)
+
+**market-analyst** · 29-12 14:45  
+IDEA-0009 STRKUSDT: open interest change = +16% (source: hyperliquid)
+
+**market-analyst** · 29-12 14:45  
+IDEA-0010 GRASSUSDT: open interest change = +18% (source: hyperliquid)
+
+**market-analyst** · 29-12 14:45  
+IDEA-0011 VVVUSDT: open interest change = +15% (source: hyperliquid)
