@@ -464,6 +464,11 @@ class Desk:
                       ticket=p["ticket"], qty=q, price=ex, pnl_ex_entry_fee=pnl, funding_est=fund)
 
     # ---------- market analyst ----------
+    def scan_due(self, hours=4):
+        """GitHub starts runs late or not at all, so this looks at the age of the last scan, not at the clock."""
+        s = self.of("snapshot")
+        return not s or self.now() - s[-1]["ts"] > hours * 3600
+
     def scan(self, coins=("BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT", "DOGEUSDT"), min_oi=5e6):
         """Live anomalies versus the previous snapshot. Data only."""
         m, prev = self.feed.market(), self.of("snapshot")
@@ -523,7 +528,7 @@ def main(argv=None):
         q = sp.add_parser(name)
         for a in args:
             q.add_argument(a[0], **(a[1] if len(a) > 1 else {}))
-    cmd("say", ("role",), ("text",)); cmd("scan"); cmd("flag", ("asset",), ("signal",), ("value",), ("source",))
+    cmd("say", ("role",), ("text",)); cmd("scan", ("--if-due", {"action": "store_true"})); cmd("flag", ("asset",), ("signal",), ("value",), ("source",))
     cmd("verify", ("idea",), ("source",), ("result", {"choices": ["yes", "no"]}), ("note",))
     cmd("rules", ("idea",), ("family",), ("--params", {"default": "{}"})); cmd("test", ("idea",))
     cmd("risk", ("idea",)); cmd("human", ("message",)); cmd("execute", ("ticket",))
@@ -534,7 +539,7 @@ def main(argv=None):
     try:
         d = Desk()
         r = {
-            "say": lambda: d.post(a.role, "say", a.text)["text"], "scan": lambda: d.scan(),
+            "say": lambda: d.post(a.role, "say", a.text)["text"], "scan": lambda: "not due" if a.if_due and not d.scan_due() else d.scan(),
             "flag": lambda: d.flag(a.asset, a.signal, a.value, a.source),
             "verify": lambda: d.verify(a.idea, a.source, a.result == "yes", a.note)["text"],
             "rules": lambda: d.rules(a.idea, a.family, json.loads(a.params))["text"],

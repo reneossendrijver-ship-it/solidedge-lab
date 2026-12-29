@@ -41,11 +41,11 @@ jobs:
             gh issue create --repo "${{ github.repository }}" --assignee "${{ github.repository_owner }}" \
               --title "WAKE: invalidation hit [PAPER]" --body-file "$RUNNER_TEMP/wake"
           fi
-      - name: Weekly report, and a market scan every 4 hours
+      - name: Weekly report, and a market scan if the last one is over 4 hours old
         run: |
           python -m trading_floor.desk report --if-due
-          H=$(date -u +%-H); M=$(date -u +%-M)
-          if [ "${{ github.event_name }}" = workflow_dispatch ] || { [ $((H % 4)) -eq 0 ] && [ "$M" -lt 15 ]; }; then python -m trading_floor.desk scan || echo "scan skipped"; fi
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then DUE=""; else DUE="--if-due"; fi
+          python -m trading_floor.desk scan $DUE || echo "scan skipped"
       - name: Save the thread          # skipped if the watch or the wake-up failed, so the next run repeats both
         if: always() && steps.wake.outcome == 'success'
         run: |

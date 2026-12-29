@@ -222,6 +222,14 @@ def test_scan(d):
     assert len(d.scan()) == 6
 
 
+def test_scan_due_goes_by_age_of_last_scan(d):
+    d.feed.market, d.feed.depth_usd = (lambda: {}), (lambda c: 1e6)
+    assert d.scan_due()
+    d.scan(); assert not d.scan_due()
+    d.clock[0] += 4 * 3600; assert not d.scan_due()
+    d.clock[0] += 1; assert d.scan_due()
+
+
 def test_kill_switch_until_reset(d):
     d.L = {**d.L, "max_total_exposure": 1.0, "max_risk_per_trade": .5}
     opened(d, stop=50.0); d.feed.px = 80; d.feed.bar(80, 100); d.watch()
