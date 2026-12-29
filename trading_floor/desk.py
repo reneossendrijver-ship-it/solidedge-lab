@@ -470,21 +470,22 @@ class Desk:
         return not s or self.now() - s[-1]["ts"] > hours * 3600
 
     def scan(self, coins=("BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT", "DOGEUSDT"), min_oi=5e6):
-        """Live anomalies versus the previous snapshot. Data only."""
+        """Live anomalies versus the previous snapshot. Data only. Open interest is compared in coins, so a price move alone is no flag."""
         m, prev = self.feed.market(), self.of("snapshot")
         old, ideas = prev[-1]["data"] if prev else {"oi": {}, "depth": {}}, []
         open_flags = {(e["data"]["asset"], e["data"]["signal"]) for e in self.of("flag") if self.now() - e["ts"] < 86400}
         depth = {c: self.feed.depth_usd(c) for c in coins}
         found = [(k, "funding annualised", v["funding_ann"]) for k, v in m.items() if abs(v["funding_ann"]) > 0.30 and v["open_interest_usd"] > min_oi]
-        found += [(k, "open interest change", v["open_interest_usd"] / old["oi"][k] - 1) for k, v in m.items()
-                  if old["oi"].get(k, 0) > min_oi and abs(v["open_interest_usd"] / old["oi"][k] - 1) > 0.15]
+        was = old.get("oi_coins", {})                        # missing in snapshots from before 29-12-2026: nothing to compare yet
+        found += [(k, "open interest change in coins", v["open_interest"] / was[k] - 1) for k, v in m.items()
+                  if was.get(k) and old["oi"].get(k, 0) > min_oi and abs(v["open_interest"] / was[k] - 1) > 0.15]
         found += [(c.removesuffix("USDT"), "depth change", d / old["depth"][c] - 1) for c, d in depth.items() if old["depth"].get(c) and d < 0.5 * old["depth"][c]]
         for k, sig, v in found:
             a = ("1000" + k[1:] if k.startswith("k") else k) + "USDT"
             if (a, sig) not in open_flags:
                 ideas.append(self.flag(a, sig, f"{v:+.0%}", "hyperliquid"))
         self.post("market-analyst", "snapshot", f"Scanned {len(m)} perps, {len(ideas)} new flags",
-                  oi={k: v["open_interest_usd"] for k, v in m.items()}, depth=depth)
+                  oi={k: v["open_interest_usd"] for k, v in m.items()}, oi_coins={k: v["open_interest"] for k, v in m.items()}, depth=depth)
         return ideas
 
     # ---------- reviewer ----------

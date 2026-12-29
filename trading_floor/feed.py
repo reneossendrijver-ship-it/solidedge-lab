@@ -25,7 +25,7 @@ class LiveFeed:
     HL = "https://api.hyperliquid.xyz/info"
 
     def market(self):
-        """{coin: {price, funding_ann, open_interest_usd, ts}} for every listed perp."""
+        """{coin: {price, funding_ann, open_interest, open_interest_usd, ts}} for every listed perp."""
         meta, ctx = _http(self.HL, {"type": "metaAndAssetCtxs"})
         now, out = time.time(), {}
         for m, c in zip(meta["universe"], ctx):
@@ -33,7 +33,7 @@ class LiveFeed:
                 continue
             px = float(c["markPx"])
             out[m["name"]] = {"price": px, "funding_ann": float(c["funding"]) * 8760,   # hourly funding
-                              "open_interest_usd": float(c["openInterest"]) * px, "ts": now, "source": "hyperliquid"}
+                              "open_interest": float(c["openInterest"]), "open_interest_usd": float(c["openInterest"]) * px, "ts": now, "source": "hyperliquid"}
         return out
 
     def quote(self, sym):

@@ -215,11 +215,21 @@ def test_second_source_falls_back_to_kraken(monkeypatch):
 
 def test_scan(d):
     f = d.feed
-    f.market = lambda: {"XYZ": {"funding_ann": .5, "open_interest_usd": 1e7}, "BTC": {"funding_ann": .1, "open_interest_usd": 1e9}}
+    f.market = lambda: {"XYZ": {"funding_ann": .5, "open_interest": 1e7, "open_interest_usd": 1e7}, "BTC": {"funding_ann": .1, "open_interest": 1e4, "open_interest_usd": 1e9}}
     f.depth_usd = lambda c: 1e6
     assert len(d.scan()) == 1 and d.scan() == []
     f.depth_usd = lambda c: 4e5
     assert len(d.scan()) == 6
+
+
+def test_open_interest_is_compared_in_coins(d):
+    d.feed.depth_usd = lambda c: 1e6
+    def market(coins, px): d.feed.market = lambda: {"XYZ": {"funding_ann": .1, "open_interest": coins, "open_interest_usd": coins * px}}
+    d.post("market-analyst", "snapshot", "old format", oi={"XYZ": 1e7}, depth={})
+    market(2e7, 1); assert d.scan() == []                    # old snapshot has no coin count: only sets the baseline
+    market(2e7, 1.5); assert d.scan() == []                  # price +50%, same coins
+    market(2.4e7, 1); assert len(d.scan()) == 1              # coins +20%, dollars -20%
+    assert d.of("flag")[-1]["data"]["value"] == "+20%"
 
 
 def test_scan_due_goes_by_age_of_last_scan(d):
