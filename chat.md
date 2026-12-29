@@ -107,3 +107,9 @@ IDEA-0010 CONFIRMED by okx: OKX open interest (value of open contracts) from 28-
 
 **research-analyst** · 29-12 15:12  
 IDEA-0011 CONFIRMED by okx: OKX open interest (value of open contracts) from 28-12 17:00 to 29-12 15:00 Dutch time: +25.5% in dollars, above the 15% flag level. Partly price: in coins it is +10.9%, and the price rose about 13%.
+
+**market-analyst** · 29-12 23:08  
+IDEA-0012 WLDUSDT: funding annualised = -90% (source: hyperliquid)
+
+**market-analyst** · 29-12 23:08  
+IDEA-0013 STRKUSDT: funding annualised = -51% (source: hyperliquid)
