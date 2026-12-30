@@ -125,3 +125,18 @@ IDEA-0016 SOLUSDT: depth change = -51% (source: hyperliquid)
 
 **market-analyst** · 30-12 10:58  
 IDEA-0017 1000PEPEUSDT: open interest change in coins = +19% (source: hyperliquid)
+
+**market-analyst** · 30-12 23:20  
+IDEA-0018 ZROUSDT: funding annualised = +32% (source: hyperliquid)
+
+**market-analyst** · 30-12 23:20  
+IDEA-0019 ONDOUSDT: funding annualised = -77% (source: hyperliquid)
+
+**market-analyst** · 30-12 23:20  
+IDEA-0020 TAOUSDT: funding annualised = -39% (source: hyperliquid)
+
+**market-analyst** · 30-12 23:20  
+IDEA-0021 USELESSUSDT: funding annualised = +44% (source: hyperliquid)
+
+**market-analyst** · 30-12 23:20  
+IDEA-0022 TAOUSDT: open interest change in coins = +46% (source: hyperliquid)
