@@ -1,0 +1,14 @@
+{
+ "paper_balance_eur": 10000,
+ "per_trade": 0.005,
+ "same_family": 0.005,
+ "all_open": 0.015,
+ "max_open_trades": 4,
+ "max_total_notional": 1.0,
+ "daily_loss": 0.01,
+ "weekly_loss": 0.025,
+ "drawdown_stop": 0.05,
+ "spread_times_median": 3.0,
+ "max_spread_without_history": 0.001,
+ "max_price_age_sec": 60
+}

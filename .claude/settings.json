@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./**/.env)", "Edit(./nightdesk/risk/**)", "Write(./nightdesk/risk/**)", "Edit(./nightdesk/hooks/**)", "Write(./nightdesk/hooks/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Bash|Read|Write|Edit|NotebookEdit", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/nightdesk/hooks/guard.py\""}]}
+    ]
+  }
+}

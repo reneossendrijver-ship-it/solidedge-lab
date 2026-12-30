@@ -1,0 +1,56 @@
+name: Night Desk (PAPER)
+
+on:
+  schedule:
+    - cron: "6 * * * *"      # GitHub starts these late and skips some; see nightdesk/README.md
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        options: [run, approve, stop, clear-stop]
+        default: run
+      id:
+        description: Strategy ID, only for approve (for example ND-001)
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightdesk
+  cancel-in-progress: false
+
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ND_STATE: ${{ github.workspace }}/ndstate
+      ACTION: ${{ inputs.action || 'run' }}
+      ID: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pandas pyarrow
+      - name: Get saved state
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code "$URL" nightdesk-state >/dev/null; then git clone -q -b nightdesk-state "$URL" ndstate
+          else git init -q -b nightdesk-state ndstate && git -C ndstate remote add origin "$URL"; fi
+          printf '.engine.lock\n*.tmp\n' > ndstate/.gitignore
+          mkdir -p ndstate/reports && cp nightdesk/reports/winners.csv ndstate/reports/ 2>/dev/null || true
+      - name: Rene's button
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          case "$ACTION" in
+            approve) python -m nightdesk.engine.paper_engine approve "$ID" ;;
+            stop) echo "stopped by Rene $(date -u)" > ndstate/STOP.flag ;;
+            clear-stop) rm -f ndstate/STOP.flag ;;
+          esac
+      - run: python -W ignore -m nightdesk.engine.paper_engine once
+      - name: Save state
+        if: always()
+        run: |
+          cd ndstate && git add -A && { git diff --cached --quiet || { git commit -q -m "night desk" && git push -q origin nightdesk-state; }; }
