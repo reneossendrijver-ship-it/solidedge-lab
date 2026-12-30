@@ -113,3 +113,12 @@ IDEA-0012 WLDUSDT: funding annualised = -90% (source: hyperliquid)
 
 **market-analyst** · 29-12 23:08  
 IDEA-0013 STRKUSDT: funding annualised = -51% (source: hyperliquid)
+
+**market-analyst** · 30-12 03:46  
+IDEA-0014 AVAXUSDT: funding annualised = -56% (source: hyperliquid)
+
+**market-analyst** · 30-12 03:46  
+IDEA-0015 MEGAUSDT: funding annualised = +45% (source: hyperliquid)
+
+**market-analyst** · 30-12 03:46  
+IDEA-0016 SOLUSDT: depth change = -51% (source: hyperliquid)
