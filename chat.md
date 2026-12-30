@@ -122,3 +122,6 @@ IDEA-0015 MEGAUSDT: funding annualised = +45% (source: hyperliquid)
 
 **market-analyst** · 30-12 03:46  
 IDEA-0016 SOLUSDT: depth change = -51% (source: hyperliquid)
+
+**market-analyst** · 30-12 10:58  
+IDEA-0017 1000PEPEUSDT: open interest change in coins = +19% (source: hyperliquid)
