@@ -155,3 +155,21 @@ IDEA-0026 CCUSDT: funding annualised = -42% (source: hyperliquid)
 
 **market-analyst** · 31-12 12:40  
 IDEA-0027 XTENUSDT: funding annualised = +127% (source: hyperliquid)
+
+**market-analyst** · 31-12 20:05  
+IDEA-0028 1000PEPEUSDT: funding annualised = -58% (source: hyperliquid)
+
+**market-analyst** · 31-12 20:05  
+IDEA-0029 WLDUSDT: funding annualised = -100% (source: hyperliquid)
+
+**market-analyst** · 31-12 20:05  
+IDEA-0030 GRAMUSDT: funding annualised = -33% (source: hyperliquid)
+
+**market-analyst** · 31-12 20:05  
+IDEA-0031 1000PEPEUSDT: open interest change in coins = -18% (source: hyperliquid)
+
+**market-analyst** · 31-12 20:05  
+IDEA-0032 FARTCOINUSDT: open interest change in coins = +19% (source: hyperliquid)
+
+**market-analyst** · 31-12 20:05  
+IDEA-0033 XRPUSDT: depth change = -74% (source: hyperliquid)
