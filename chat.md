@@ -140,3 +140,9 @@ IDEA-0021 USELESSUSDT: funding annualised = +44% (source: hyperliquid)
 
 **market-analyst** · 30-12 23:20  
 IDEA-0022 TAOUSDT: open interest change in coins = +46% (source: hyperliquid)
+
+**market-analyst** · 31-12 04:36  
+IDEA-0023 VVVUSDT: funding annualised = +30% (source: hyperliquid)
+
+**market-analyst** · 31-12 04:36  
+IDEA-0024 MEGAUSDT: funding annualised = +92% (source: hyperliquid)
