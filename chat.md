@@ -146,3 +146,12 @@ IDEA-0023 VVVUSDT: funding annualised = +30% (source: hyperliquid)
 
 **market-analyst** · 31-12 04:36  
 IDEA-0024 MEGAUSDT: funding annualised = +92% (source: hyperliquid)
+
+**market-analyst** · 31-12 12:40  
+IDEA-0025 PURRUSDT: funding annualised = +113% (source: hyperliquid)
+
+**market-analyst** · 31-12 12:40  
+IDEA-0026 CCUSDT: funding annualised = -42% (source: hyperliquid)
+
+**market-analyst** · 31-12 12:40  
+IDEA-0027 XTENUSDT: funding annualised = +127% (source: hyperliquid)
