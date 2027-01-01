@@ -188,3 +188,12 @@ IDEA-0037 MEGAUSDT: funding annualised = +58% (source: hyperliquid)
 
 **market-analyst** · 01-01 08:43  
 IDEA-0038 ETHUSDT: depth change = -63% (source: hyperliquid)
+
+**market-analyst** · 01-01 17:08  
+IDEA-0039 VVVUSDT: funding annualised = +37% (source: hyperliquid)
+
+**market-analyst** · 01-01 17:08  
+IDEA-0040 CASHCATUSDT: funding annualised = +295% (source: hyperliquid)
+
+**market-analyst** · 01-01 17:08  
+IDEA-0041 CASHCATUSDT: open interest change in coins = +17% (source: hyperliquid)
