@@ -197,3 +197,18 @@ IDEA-0040 CASHCATUSDT: funding annualised = +295% (source: hyperliquid)
 
 **market-analyst** · 01-01 17:08  
 IDEA-0041 CASHCATUSDT: open interest change in coins = +17% (source: hyperliquid)
+
+**market-analyst** · 01-01 23:20  
+IDEA-0042 ADAUSDT: funding annualised = -44% (source: hyperliquid)
+
+**market-analyst** · 01-01 23:20  
+IDEA-0043 HYPEUSDT: funding annualised = -51% (source: hyperliquid)
+
+**market-analyst** · 01-01 23:20  
+IDEA-0044 TRUMPUSDT: funding annualised = -51% (source: hyperliquid)
+
+**market-analyst** · 01-01 23:20  
+IDEA-0045 GRAMUSDT: open interest change in coins = +24% (source: hyperliquid)
+
+**market-analyst** · 01-01 23:20  
+IDEA-0046 SOLUSDT: depth change = -54% (source: hyperliquid)
