@@ -179,3 +179,12 @@ IDEA-0034 ONDOUSDT: funding annualised = -53% (source: hyperliquid)
 
 **market-analyst** · 01-01 01:48  
 IDEA-0035 JUPUSDT: open interest change in coins = +19% (source: hyperliquid)
+
+**market-analyst** · 01-01 08:43  
+IDEA-0036 ZROUSDT: funding annualised = +34% (source: hyperliquid)
+
+**market-analyst** · 01-01 08:43  
+IDEA-0037 MEGAUSDT: funding annualised = +58% (source: hyperliquid)
+
+**market-analyst** · 01-01 08:43  
+IDEA-0038 ETHUSDT: depth change = -63% (source: hyperliquid)
