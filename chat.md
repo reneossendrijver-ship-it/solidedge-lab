@@ -173,3 +173,9 @@ IDEA-0032 FARTCOINUSDT: open interest change in coins = +19% (source: hyperliqui
 
 **market-analyst** · 31-12 20:05  
 IDEA-0033 XRPUSDT: depth change = -74% (source: hyperliquid)
+
+**market-analyst** · 01-01 01:48  
+IDEA-0034 ONDOUSDT: funding annualised = -53% (source: hyperliquid)
+
+**market-analyst** · 01-01 01:48  
+IDEA-0035 JUPUSDT: open interest change in coins = +19% (source: hyperliquid)
