@@ -233,3 +233,9 @@ IDEA-0052 TRXUSDT: funding annualised = -33% (source: hyperliquid)
 
 **market-analyst** · 02-01 03:53  
 IDEA-0053 AEROUSDT: funding annualised = -65% (source: hyperliquid)
+
+**market-analyst** · 02-01 11:09  
+IDEA-0054 CCUSDT: funding annualised = -43% (source: hyperliquid)
+
+**market-analyst** · 02-01 11:09  
+IDEA-0055 XRPUSDT: depth change = -55% (source: hyperliquid)
