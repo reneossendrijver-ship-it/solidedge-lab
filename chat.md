@@ -212,3 +212,24 @@ IDEA-0045 GRAMUSDT: open interest change in coins = +24% (source: hyperliquid)
 
 **market-analyst** · 01-01 23:20  
 IDEA-0046 SOLUSDT: depth change = -54% (source: hyperliquid)
+
+**market-analyst** · 02-01 03:53  
+IDEA-0047 ARBUSDT: funding annualised = -45% (source: hyperliquid)
+
+**market-analyst** · 02-01 03:53  
+IDEA-0048 DOGEUSDT: funding annualised = -30% (source: hyperliquid)
+
+**market-analyst** · 02-01 03:53  
+IDEA-0049 SUIUSDT: funding annualised = -32% (source: hyperliquid)
+
+**market-analyst** · 02-01 03:53  
+IDEA-0050 1000PEPEUSDT: funding annualised = -53% (source: hyperliquid)
+
+**market-analyst** · 02-01 03:53  
+IDEA-0051 WLDUSDT: funding annualised = -134% (source: hyperliquid)
+
+**market-analyst** · 02-01 03:53  
+IDEA-0052 TRXUSDT: funding annualised = -33% (source: hyperliquid)
+
+**market-analyst** · 02-01 03:53  
+IDEA-0053 AEROUSDT: funding annualised = -65% (source: hyperliquid)
